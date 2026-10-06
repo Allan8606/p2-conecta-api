@@ -1,3 +1,13 @@
 spring:
   application:
     name: p2conecta
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/p2-conecta
+    username: postgres
+    password: 86065542
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
