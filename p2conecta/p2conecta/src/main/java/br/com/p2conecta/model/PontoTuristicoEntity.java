@@ -1,13 +1,11 @@
 package br.com.p2conecta.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "tb_ponto_turistico")
+@Builder
 @Getter
 @Setter
 @NoArgsConstructor

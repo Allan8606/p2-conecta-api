@@ -2,15 +2,13 @@ package br.com.p2conecta.model;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.Set;
 
 @Entity
 @Table(name = "tb_empreendedor")
+@Builder
 @Getter
 @Setter
 @NoArgsConstructor

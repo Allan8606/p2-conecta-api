@@ -2,11 +2,9 @@ package br.com.p2conecta.model;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -15,6 +13,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class AdministradorEntity {
 
 
@@ -33,5 +32,5 @@ public class AdministradorEntity {
     private String senha;
 
     @OneToMany(mappedBy = "administrador")
-    private Set<EventoEntity> eventos;
+    private Set<EventoEntity> eventos = new HashSet<>();
 }
