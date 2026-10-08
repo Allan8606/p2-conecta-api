@@ -1,6 +1,5 @@
 package br.com.p2conecta.mapper;
 
-import br.com.p2conecta.dto.request.EmpreendedorRequest;
 import br.com.p2conecta.dto.request.EmpreendimentoRequest;
 import br.com.p2conecta.dto.response.EmpreendimentoResponse;
 import br.com.p2conecta.model.EmpreendedorEntity;

@@ -4,4 +4,5 @@ import br.com.p2conecta.model.EventoEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EventoRepository extends JpaRepository<EventoEntity, Long> {
+    boolean existsByNome( String nome);
 }

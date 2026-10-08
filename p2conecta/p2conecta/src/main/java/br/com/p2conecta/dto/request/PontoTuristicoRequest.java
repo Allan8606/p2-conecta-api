@@ -1,7 +1,6 @@
 package br.com.p2conecta.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record PontoTuristicoRequest (
