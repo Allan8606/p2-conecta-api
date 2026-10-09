@@ -6,6 +6,8 @@ import br.com.p2conecta.model.AdministradorEntity;
 import br.com.p2conecta.model.EventoEntity;
 import lombok.experimental.UtilityClass;
 
+import java.util.ArrayList;
+
 @UtilityClass
 public class EventoMapper {
     public EventoEntity toEntity(AdministradorEntity administrador, EventoRequest request){
@@ -15,6 +17,7 @@ public class EventoMapper {
                 .local(request.local())
                 .descricao(request.descricao())
                 .administrador(administrador)
+                .imagens(request.imagens() != null ? request.imagens() : new ArrayList<>())
                 .build();
     }
 
@@ -27,6 +30,7 @@ public class EventoMapper {
                 .local(entity.getLocal())
                 .descricao(entity.getDescricao())
                 .administrador(AdministradorMapper.toResponse(entity.getAdministrador()))
+                .imagens(entity.getImagens())
                 .build();
     }
 }

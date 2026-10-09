@@ -3,6 +3,7 @@ package br.com.p2conecta.dto.response;
 import lombok.Builder;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Builder
 public record EventoResponse(
@@ -11,6 +12,8 @@ public record EventoResponse(
         LocalDate data,
         String local,
         String descricao,
-        AdministradorResponse administrador
+        AdministradorResponse administrador,
+        List<String> imagens
+
 ) {
 }

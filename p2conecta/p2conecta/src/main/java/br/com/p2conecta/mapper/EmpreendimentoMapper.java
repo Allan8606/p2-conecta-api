@@ -6,6 +6,8 @@ import br.com.p2conecta.model.EmpreendedorEntity;
 import br.com.p2conecta.model.EmpreendimentoEntity;
 import lombok.experimental.UtilityClass;
 
+import java.util.ArrayList;
+
 @UtilityClass
 public class EmpreendimentoMapper {
 
@@ -17,6 +19,7 @@ public class EmpreendimentoMapper {
                 .descricao(request.descricao())
                 .contato(request.contato())
                 .empreendedor(empreendedor)
+                .imagens(request.imagens() != null ? request.imagens() : new ArrayList<>())
                 .build();
     }
 
@@ -29,6 +32,7 @@ public class EmpreendimentoMapper {
                 .endereco(entity.getEndereco())
                 .contato(entity.getContato())
                 .empreendedor(EmpreendedorMapper.toResponse(entity.getEmpreendedor()))
+                .imagens(entity.getImagens())
                 .build();
     }
 }

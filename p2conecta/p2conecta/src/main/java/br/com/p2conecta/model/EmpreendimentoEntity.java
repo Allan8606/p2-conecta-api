@@ -4,6 +4,9 @@ package br.com.p2conecta.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "tb_empreendimento")
 @Builder
@@ -33,4 +36,12 @@ public class EmpreendimentoEntity {
     @ManyToOne
     @JoinColumn(name = "id_empreendedor", nullable = false)
     private EmpreendedorEntity empreendedor;
+
+    @ElementCollection
+    @CollectionTable(
+            name = "tb_empreendimento_imagens",
+            joinColumns = @JoinColumn(name = "id_empreendimento")
+    )
+    @Column(name = "url_imagem")
+    private List<String> imagens = new ArrayList<>();
 }

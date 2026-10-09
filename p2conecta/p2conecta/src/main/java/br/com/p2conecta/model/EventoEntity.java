@@ -5,7 +5,8 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tb_evento")
@@ -36,4 +37,12 @@ public class EventoEntity {
     @ManyToOne
     @JoinColumn(name = "id_administrador", nullable = false)
     private AdministradorEntity administrador;
+
+    @ElementCollection
+    @CollectionTable(
+            name = "tb_evento_imagens",
+            joinColumns = @JoinColumn(name = "id_evento")
+    )
+    @Column(name = "url_imagem")
+    private List<String> imagens = new ArrayList<>();
 }

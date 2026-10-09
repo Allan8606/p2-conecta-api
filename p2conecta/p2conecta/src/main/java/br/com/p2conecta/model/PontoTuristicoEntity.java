@@ -3,6 +3,9 @@ package br.com.p2conecta.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "tb_ponto_turistico")
 @Builder
@@ -24,4 +27,12 @@ public class PontoTuristicoEntity {
 
     @Column(length = 200, nullable = false)
     private String localizacao;
+
+    @ElementCollection
+    @CollectionTable(
+            name = "tb_ponto_turistico_imagens",
+            joinColumns = @JoinColumn(name = "id_ponto_turistico")
+    )
+    @Column(name = "url_imagem")
+    private List<String> imagens = new ArrayList<>();
 }

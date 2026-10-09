@@ -5,6 +5,8 @@ import br.com.p2conecta.dto.response.PontoTuristicoResponse;
 import br.com.p2conecta.model.PontoTuristicoEntity;
 import lombok.experimental.UtilityClass;
 
+import java.util.ArrayList;
+
 @UtilityClass
 public class PontoTuristicoMapper {
 
@@ -13,6 +15,9 @@ public class PontoTuristicoMapper {
                 .nome(request.nome())
                 .descricao(request.descricao())
                 .localizacao(request.localizacao())
+                .imagens(request.imagens() != null
+                        ? request.imagens()
+                        : new ArrayList<>())
                 .build();
     }
 
@@ -22,6 +27,7 @@ public class PontoTuristicoMapper {
                 .nome(entity.getNome())
                 .descricao(entity.getDescricao())
                 .localizacao(entity.getLocalizacao())
+                .imagens(entity.getImagens())
                 .build();
     }
 

@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public record EventoRequest(
         @NotBlank(message = "O nome é obrigatório.")
@@ -23,6 +24,9 @@ public record EventoRequest(
         String descricao,
 
         @NotNull(message = "O administrador do evento é obrigatório.")
-        Long administradorId
+        Long administradorId,
+
+        List<String> imagens
+
 ) {
 }
