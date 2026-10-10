@@ -3,6 +3,7 @@ package br.com.p2conecta.service;
 
 import br.com.p2conecta.dto.request.EmpreendimentoRequest;
 import br.com.p2conecta.dto.response.EmpreendimentoResponse;
+import br.com.p2conecta.exception.RecursoNaoEncontradoException;
 import br.com.p2conecta.mapper.EmpreendimentoMapper;
 import br.com.p2conecta.model.EmpreendedorEntity;
 import br.com.p2conecta.model.EmpreendimentoEntity;
@@ -11,6 +12,7 @@ import br.com.p2conecta.repository.EmpreendimentoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -53,6 +55,11 @@ public class EmpreendimentoService {
         empreendimento.setEndereco(request.endereco());
         empreendimento.setContato(request.contato());
         empreendimento.setEmpreendedor(empreendedor);
+        empreendimento.setImagens(
+                request.imagens() != null
+                        ? request.imagens()
+                        : new ArrayList<>()
+        );
 
         EmpreendimentoEntity empreendimentoSalvo = empreendimentoRepository.save(empreendimento);
         return EmpreendimentoMapper.toResponse(empreendimentoSalvo);
@@ -69,10 +76,10 @@ public class EmpreendimentoService {
 
     //Métodos auxiliares
     private EmpreendimentoEntity buscarEmpreendimento(Long id) {
-        return empreendimentoRepository.findById(id).orElseThrow(() -> new RuntimeException("Empreendimento não encontrado."));
+        return empreendimentoRepository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Empreendimento não encontrado."));
     }
 
     private EmpreendedorEntity buscarEmpreendedor(Long id) {
-        return empreendedorRepository.findById(id).orElseThrow(() -> new RuntimeException("Empreendedor não encontrado"));
+        return empreendedorRepository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Empreendedor não encontrado"));
     }
 }

@@ -3,6 +3,8 @@ package br.com.p2conecta.service;
 
 import br.com.p2conecta.dto.request.EmpreendedorRequest;
 import br.com.p2conecta.dto.response.EmpreendedorResponse;
+import br.com.p2conecta.exception.RecursoNaoEncontradoException;
+import br.com.p2conecta.exception.RegraNegocioException;
 import br.com.p2conecta.mapper.EmpreendedorMapper;
 import br.com.p2conecta.model.EmpreendedorEntity;
 import br.com.p2conecta.repository.EmpreendedorRepository;
@@ -15,12 +17,12 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EmpreendedorService {
 
-    public final EmpreendedorRepository empreendedorRepository;
+    private final EmpreendedorRepository empreendedorRepository;
 
     //Cadastrar
     public EmpreendedorResponse cadastrar(EmpreendedorRequest request){
         if (empreendedorRepository.existsByEmail(request.email())){
-            throw new RuntimeException("Empreendedor já cadsatrado com esse e-mail.");
+            throw new RegraNegocioException("Empreendedor já cadsatrado com esse e-mail.");
         }
 
         EmpreendedorEntity entity = EmpreendedorMapper.toEntity(request);
@@ -63,7 +65,7 @@ public class EmpreendedorService {
     
     //Método auxiliar
     private EmpreendedorEntity buscarEmpreendedor(Long id){
-        return empreendedorRepository.findById(id).orElseThrow(() -> new RuntimeException("Empreendedor não localizado."));
+        return empreendedorRepository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Empreendedor não localizado."));
     }
 
 

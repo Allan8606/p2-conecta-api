@@ -2,12 +2,15 @@ package br.com.p2conecta.service;
 
 import br.com.p2conecta.dto.request.PontoTuristicoRequest;
 import br.com.p2conecta.dto.response.PontoTuristicoResponse;
+import br.com.p2conecta.exception.RecursoNaoEncontradoException;
+import br.com.p2conecta.exception.RegraNegocioException;
 import br.com.p2conecta.mapper.PontoTuristicoMapper;
 import br.com.p2conecta.model.PontoTuristicoEntity;
 import br.com.p2conecta.repository.PontoTuristicoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -21,7 +24,7 @@ public class PontoTuristicoService {
 
 
         if (pontoTuristicoRepository.existsByNome(request.nome())) {
-            throw new RuntimeException("Já existe um ponto turistico cadastrado com esse nome");
+            throw new RegraNegocioException("Já existe um ponto turistico cadastrado com esse nome");
         }
         PontoTuristicoEntity entity = PontoTuristicoMapper.toEntity(request);
 
@@ -48,9 +51,17 @@ public class PontoTuristicoService {
 
         PontoTuristicoEntity pontoTuristico = buscarPontoTuristico(id);
 
+        if (pontoTuristicoRepository.existsByNomeAndIdNot(
+                request.nome(), id)) {
+            throw new RegraNegocioException(
+                    "Já existe outro ponto turístico cadastrado com esse nome."
+            );
+        }
+
         pontoTuristico.setNome(request.nome());
         pontoTuristico.setDescricao(request.descricao());
         pontoTuristico.setLocalizacao(request.localizacao());
+        pontoTuristico.setImagens(request.imagens() != null ? request.imagens() : new ArrayList<>());
 
         PontoTuristicoEntity save = pontoTuristicoRepository.save(pontoTuristico);
 
@@ -70,7 +81,7 @@ public class PontoTuristicoService {
     //Método auxiliar para buscar por ID
     private PontoTuristicoEntity buscarPontoTuristico(Long id){
         PontoTuristicoEntity pontoTuristico = pontoTuristicoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ponto turistico não localizado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Ponto turistico não localizado"));
         return pontoTuristico;
     }
 

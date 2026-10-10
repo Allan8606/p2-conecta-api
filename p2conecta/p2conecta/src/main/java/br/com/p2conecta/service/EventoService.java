@@ -2,6 +2,8 @@ package br.com.p2conecta.service;
 
 import br.com.p2conecta.dto.request.EventoRequest;
 import br.com.p2conecta.dto.response.EventoResponse;
+import br.com.p2conecta.exception.RecursoNaoEncontradoException;
+import br.com.p2conecta.exception.RegraNegocioException;
 import br.com.p2conecta.mapper.EventoMapper;
 import br.com.p2conecta.model.AdministradorEntity;
 import br.com.p2conecta.model.EventoEntity;
@@ -10,6 +12,7 @@ import br.com.p2conecta.repository.EventoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -24,7 +27,7 @@ public class EventoService {
         AdministradorEntity administrador = buscarAdministradorPorId(request.administradorId());
 
         if (eventoRepository.existsByNome(request.nome())) {
-            throw new RuntimeException("Já existe um evento cadastrado com esse nome");
+            throw new RegraNegocioException("Já existe um evento cadastrado com esse nome");
         }
         EventoEntity entity = EventoMapper.toEntity(administrador, request);
 
@@ -48,14 +51,25 @@ public class EventoService {
 
     //Editar
     public EventoResponse editar(Long id, EventoRequest request){
-        AdministradorEntity administrador = buscarAdministradorPorId(request.administradorId());
         EventoEntity evento = buscarEvento(id);
+
+        AdministradorEntity administrador =
+                buscarAdministradorPorId(request.administradorId());
+
+        if (eventoRepository.existsByNomeAndIdNot(request.nome(), id)) {
+            throw new RegraNegocioException(
+                    "Já existe outro evento cadastrado com esse nome."
+            );
+        }
 
         evento.setNome(request.nome());
         evento.setData(request.data());
         evento.setLocal(request.local());
         evento.setDescricao(request.descricao());
         evento.setAdministrador(administrador);
+        evento.setImagens(request.imagens() != null
+                ? request.imagens()
+                : new ArrayList<>());
 
         EventoEntity save = eventoRepository.save(evento);
 
@@ -75,14 +89,14 @@ public class EventoService {
     //Método auxiliar para buscar por ID
     private AdministradorEntity buscarAdministradorPorId(Long id){
         AdministradorEntity administradorEntity = administradorRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Administrador não localizado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Administrador não localizado"));
         return administradorEntity;
     }
 
     private EventoEntity buscarEvento(Long id){
-        EventoEntity eventorEntity = eventoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Evento não localizado"));
-        return eventorEntity;
+        EventoEntity eventoEntity = eventoRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Evento não localizado"));
+        return eventoEntity;
     }
 
 }

@@ -2,6 +2,8 @@ package br.com.p2conecta.service;
 
 import br.com.p2conecta.dto.request.AdministradorRequest;
 import br.com.p2conecta.dto.response.AdministradorResponse;
+import br.com.p2conecta.exception.RecursoNaoEncontradoException;
+import br.com.p2conecta.exception.RegraNegocioException;
 import br.com.p2conecta.mapper.AdministradorMapper;
 import br.com.p2conecta.model.AdministradorEntity;
 import br.com.p2conecta.repository.AdministradorRepository;
@@ -19,7 +21,7 @@ public class AdministradorService {
     //Cadastrar
     public AdministradorResponse cadastrar(AdministradorRequest request){
         if (administradorRepository.existsByEmail(request.email())){
-            throw new RuntimeException("Já existe um administrador cadastrado com esse e-mail");
+            throw new RegraNegocioException("Já existe um administrador cadastrado com esse e-mail");
         }
         AdministradorEntity entity = AdministradorMapper.toEntity(request);
         AdministradorEntity save = administradorRepository.save(entity);
@@ -63,7 +65,7 @@ public class AdministradorService {
     //Método auxiliar para buscar por ID
     private AdministradorEntity buscarAdministradorPorId(Long id){
         AdministradorEntity administradorEntity = administradorRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Administrador não localizado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Administrador não localizado"));
         return administradorEntity;
     }
 
