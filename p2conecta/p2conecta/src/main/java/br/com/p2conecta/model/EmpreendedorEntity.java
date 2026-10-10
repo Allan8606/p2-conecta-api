@@ -1,6 +1,7 @@
 package br.com.p2conecta.model;
 
 
+import br.com.p2conecta.enuns.Role;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -31,5 +32,9 @@ public class EmpreendedorEntity {
 
     @OneToMany(mappedBy = "empreendedor")
     private Set<EmpreendimentoEntity> empreendimentos;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 
 }

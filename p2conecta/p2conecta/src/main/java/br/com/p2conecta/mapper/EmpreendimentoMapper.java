@@ -17,6 +17,7 @@ public class EmpreendimentoMapper {
                 .builder()
                 .nome(request.nome())
                 .descricao(request.descricao())
+                .endereco(request.endereco())
                 .contato(request.contato())
                 .empreendedor(empreendedor)
                 .imagens(request.imagens() != null ? request.imagens() : new ArrayList<>())

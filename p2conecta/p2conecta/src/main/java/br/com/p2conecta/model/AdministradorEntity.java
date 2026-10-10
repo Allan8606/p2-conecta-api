@@ -1,6 +1,7 @@
 package br.com.p2conecta.model;
 
 
+import br.com.p2conecta.enuns.Role;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -33,4 +34,8 @@ public class AdministradorEntity {
 
     @OneToMany(mappedBy = "administrador")
     private Set<EventoEntity> eventos = new HashSet<>();
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 }

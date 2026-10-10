@@ -1,14 +1,17 @@
 package br.com.p2conecta.service;
 
 
+import br.com.p2conecta.config.PasswordConfig;
 import br.com.p2conecta.dto.request.EmpreendedorRequest;
 import br.com.p2conecta.dto.response.EmpreendedorResponse;
+import br.com.p2conecta.enuns.Role;
 import br.com.p2conecta.exception.RecursoNaoEncontradoException;
 import br.com.p2conecta.exception.RegraNegocioException;
 import br.com.p2conecta.mapper.EmpreendedorMapper;
 import br.com.p2conecta.model.EmpreendedorEntity;
 import br.com.p2conecta.repository.EmpreendedorRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,6 +21,7 @@ import java.util.List;
 public class EmpreendedorService {
 
     private final EmpreendedorRepository empreendedorRepository;
+    private final PasswordEncoder passwordEncoder;
 
     //Cadastrar
     public EmpreendedorResponse cadastrar(EmpreendedorRequest request){
@@ -26,6 +30,9 @@ public class EmpreendedorService {
         }
 
         EmpreendedorEntity entity = EmpreendedorMapper.toEntity(request);
+        entity.setSenha(passwordEncoder.encode(request.senha()));
+        entity.setRole(Role.EMPREENDEDOR);
+
         EmpreendedorEntity save = empreendedorRepository.save(entity);
         return EmpreendedorMapper.toResponse(save);
     }
@@ -49,7 +56,7 @@ public class EmpreendedorService {
         EmpreendedorEntity empreendedorEntity = buscarEmpreendedor(id);
         empreendedorEntity.setNome(request.nome());
         empreendedorEntity.setEmail(request.email());
-        empreendedorEntity.setSenha(request.senha());
+        empreendedorEntity.setSenha(passwordEncoder.encode(request.senha()));
 
         EmpreendedorEntity save = empreendedorRepository.save(empreendedorEntity);
         return EmpreendedorMapper.toResponse(save);
